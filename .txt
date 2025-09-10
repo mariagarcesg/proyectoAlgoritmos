@@ -24,3 +24,5 @@ Router1# policy set 10.0.2.0 255.255.255.0 block
 Router1# show ip prefix-tree
 
 #Módulo 4: Registro de Errores
+
+lqm profe
