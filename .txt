@@ -1,0 +1,26 @@
+#Módulo 1: Tabla de Rutas Balanceada con AVL
+
+Router1# ip route add 10.0.0.0 255.255.255.0 via 192.168.1.2 metric 10
+Router1# show ip route
+10.0.0.0/24 via 192.168.1.2 metric 10
+Default: none
+Router1# show route avl-stats
+nodes=5 height=3 rotations: LL=1 LR=0 RL=0 RR=2
+Router1# show ip route-tree
+
+
+#Módulo 2: Índice Persistente de Configuraciones con B-tree
+Router1# save snapshot lab-grupoA
+[OK] snapshot lab-grupoA -> file: snap_00017.cfg (indexed)
+Router1# show snapshots
+2025-08-12T09:30 -> snap_00016.cfg
+lab-grupoA -> snap_00017.cfg
+Router1# btree stats
+order=4 height=2 nodes=7 splits=3 merges=0
+
+#Módulo 3: Árbol N-ario (Trie) para Prefijos IP y Políticas Jerárquicas
+Router1# policy set 10.0.0.0 255.255.0.0 ttl-min 3
+Router1# policy set 10.0.2.0 255.255.255.0 block
+Router1# show ip prefix-tree
+
+#Módulo 4: Registro de Errores
