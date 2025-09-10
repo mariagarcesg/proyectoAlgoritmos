@@ -1,0 +1,85 @@
+CONFIGURAR ROUTER
+Router1> enable
+Router1# configure terminal
+Router1(config)# interface g0/0
+Router1(config-if)# ip address 10.0.0.1
+Router1(config-if)# no shutdown
+Router1(config-if)# exit
+exit otra vez
+
+AGREGAR Y CONECTAR
+Router1(config)# add_device PC1 host
+Router1(config)# end
+Router1# connect g0/0 PC1 eth0
+
+modo usuario
+disable
+
+send 10.0.0.1 "hola"
+
+PC1> enable
+PC1# configure terminal
+PC1(config)# interface eth0
+PC1(config-if)# ip address 192.168.1.2  
+PC1(config-if)# exit
+PC1(config)# exit
+PC1#
+
+ENVIAR UN PAQUETE
+Router1# console PC1
+PC1> send 10.0.0.1 "Prueba"
+PC1> tick
+
+CONFIGURAR ROUTER
+Router1# configure terminal
+Entrando en modo de configuración global.
+Router1(config)# hostname Router1
+Nombre del dispositivo cambiado a 'Router1'.
+Router1(config)# interface g0/0
+Entrando en configuración de la interfaz 'g0/0'.
+Router1(config-if)# ip address 192.168.1.1
+Dirección IP 192.168.1.1 asignada a la interfaz 'g0/0'.
+Router1(config-if)# no shutdown
+Interfaz 'g0/0' activada.
+
+PARA AGREGAR DISPOSITIVOS
+Router1# add_device SW1 switch
+Dispositivo SW1 (switch) agregado con éxito
+
+Router1# add_device PC1 host
+Dispositivo PC1 (host) agregado con éxito
+
+Router1# list_devices
+Dispositivos en la red:
+ - Router1 (online)
+ - SW1 (online)
+ - PC1 (online)
+
+SALIR DE LOS MODOS DE CONFIGURACION
+Router1(config-if)# exit
+Router1(config)# exit
+Router1#
+
+CONFIGURAR SWITCH
+Router1# select_device Switch1
+Cambiando el contexto a 'Switch1'.
+Switch1# configure terminal
+Entrando en modo de configuración global.
+Switch1(config)# interface g0/1
+Entrando en configuración de la interfaz 'g0/1'.
+Switch1(config-if)# no shutdown
+Interfaz 'g0/1' activada.
+Switch1(config-if)# exit
+Switch1(config)# exit
+Switch1#
+
+CONECTAR DISPOSITIVOS
+Switch1# select_device Router1
+Cambiando el contexto a 'Router1'.
+Router1# connect Router1 g0/0 Switch1 g0/1
+Conexión exitosa entre Router1.g0/0 y Switch1.g0/1.
+
+Cambiar a otro dispositivo	
+Router1> console PC1
+Mostrar estadisticas
+show statistics
